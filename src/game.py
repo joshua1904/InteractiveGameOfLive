@@ -5,6 +5,7 @@ import pygame as pg
 
 from src.Board import Board
 from src.levels.levels import level1
+from src.settings import WIDTH, HEIGHT
 from src.snake import Snake
 from src.utils import Point
 
@@ -30,14 +31,11 @@ start_blocks = [
     Point(51, 50),
 ]
 
-WIDTH = 100
-HEIGHT = 100
-
 board = Board(HEIGHT, WIDTH, level1)
 
 SQUARE_WIDTH = screen_width / WIDTH
 # TODO convert width and height to settings.py
-snake = Snake(0, 1, WIDTH, HEIGHT)
+snake = Snake(0, 1)
 moves = []
 
 while running:
