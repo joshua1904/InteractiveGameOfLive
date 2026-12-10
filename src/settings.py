@@ -1,5 +1,5 @@
 WIDTH = 6 * 16
-HEIGHT = 6 * 9
+HEIGHT = 6 * 10
 
 COLORS = [
     "#00F5D4",  # Neon Cyan / Mint
