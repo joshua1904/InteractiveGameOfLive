@@ -19,7 +19,7 @@ class Board:
                 if new_point == point:
                     continue
                 if 0 <= new_point.x < len(self.map[0]) and 0 <= new_point.y < len(self.map):
-                    if self.map[new_point.y][new_point.x] == 1:
+                    if self.map[new_point.y][new_point.x] >= 1:
                         neighbours += 1
         return neighbours
 
@@ -29,14 +29,14 @@ class Board:
         for y in range(self.height):
             row = []
             for x in range(self.width):
-                cell_alive = self.map[y][x]
+                cell_age = self.map[y][x]
                 neighbours = self.get_neighbours(Point(x, y))
-                if neighbours == 3 and not cell_alive:
-                    row.append(1)
+                if neighbours == 3 and not cell_age:
+                    row.append(cell_age + 1)
                     alive_cells += 1
-                elif neighbours in (2, 3) and cell_alive:
+                elif neighbours in (2, 3) and cell_age:
                     alive_cells += 1
-                    row.append(1)
+                    row.append(cell_age + 1)
                 else:
                     row.append(0)
 

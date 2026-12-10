@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 WIDTH = 5 * 16
 HEIGHT = 5 * 10
 
@@ -10,3 +12,14 @@ COLORS = [
     "#00BBF9",  # Bright Sky Blue
     "#FEE440",  # Laser Yellow (sparsam als Akzent)
 ]
+MAX_AGE_FOR_COLOR = 5
+
+CELL_COLORS_BY_AGE = {
+    0: "#A5F3FC",  # Frisch geboren: sehr helles Cyan
+    1: "#22D3EE",  # Jung: leuchtendes Cyan
+    2: "#06B6D4",  # Aktiv: kräftiges Türkis
+    3: "#0891B2",  # Etwas älter: dunkleres Türkis
+    4: "#0E7490",  # Alt: tiefes Blaugrün
+    5: "#155E75",
+    "default": "#164E63"
+}

@@ -4,7 +4,7 @@ import pygame as pg
 
 import projectile
 from Board import Board
-from settings import BACKGROUND_COLOR
+from settings import BACKGROUND_COLOR, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR
 from src.Board import Board
 from src.levels.levels import levels
 from src.scenes.scene import Scene
@@ -96,6 +96,11 @@ class GameScene(Scene):
                                  self.SQUARE_WIDTH))
         for y in range(self.board.height):
             for x in range(self.board.width):
-                if self.board.map[y][x] == 1:
-                    pg.draw.rect(self.screen, random.choice(COLORS),
+
+                age = self.board.map[y][x]
+
+                if age >= 1:
+                    print(age)
+                    color = CELL_COLORS_BY_AGE[age] if age <= MAX_AGE_FOR_COLOR else CELL_COLORS_BY_AGE["default"]
+                    pg.draw.rect(self.screen, color,
                                  pg.Rect(x * self.SQUARE_WIDTH, y * self.SQUARE_WIDTH, self.SQUARE_WIDTH, self.SQUARE_WIDTH))
