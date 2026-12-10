@@ -42,4 +42,6 @@ class Board:
 
     def merge_snake(self, body: list[Point]):
         for i in body:
+            print(i)
+            print(len(self.map))
             self.map[i.y][i.x] = 1

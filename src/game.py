@@ -7,7 +7,7 @@ from src.Board import Board
 from src.levels.levels import level1
 from src.settings import WIDTH, HEIGHT
 from src.snake import Snake
-from src.utils import Point
+from src.utils import Point, is_snake_collision
 
 ## pg setup
 colors = [
@@ -19,7 +19,8 @@ colors = [
 ]
 
 pg.init()
-screen = pg.display.set_mode((0, 0), pg.FULLSCREEN)
+#screen = pg.display.set_mode((0, 0), pg.FULLSCREEN)
+screen = pg.display.set_mode((1280, 720))
 screen_width, screen_height = screen.get_size()
 
 clock = pg.time.Clock()
@@ -32,14 +33,15 @@ start_blocks = [
 ]
 
 board = Board(HEIGHT, WIDTH, level1)
-
 SQUARE_WIDTH = screen_width / WIDTH
+SQUARE_HEIGHT = screen_height / HEIGHT
 # TODO convert width and height to settings.py
-snake = Snake(0, 1)
+snake = Snake(0, 50, 20)
 moves = []
 
 while running:
     screen.fill("black")
+    pg.draw.rect(screen, "green", pg.Rect(5 * SQUARE_WIDTH, 50 * SQUARE_HEIGHT, SQUARE_WIDTH, SQUARE_HEIGHT) )
     for event in pg.event.get():
         if event.type == pg.QUIT:
             running = False
@@ -69,6 +71,10 @@ while running:
     if moves:
         snake.set_direction(moves.pop(0))
     snake.move()
+    if is_snake_collision(snake.body, board.map):
+        #running = False
+        #screen.fill("purple")
+        pass
 
     # RENDER YOUR GAME HERE
 

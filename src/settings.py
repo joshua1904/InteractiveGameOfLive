@@ -1,2 +1,2 @@
-WIDTH = 100
-HEIGHT = 100
+WIDTH = 6 * 16
+HEIGHT = 6 * 9
