@@ -5,8 +5,8 @@ class Board:
         self.height = height
         self.width = width
         self.map = [[0 for _ in range(width)] for _ in range(height)]
-        self.kills_in_gen = 0
-        self.births_in_gen = 0
+        self.alive_cells_last_gen = 0
+        self.alive_cells_this_gen = len(start_blocks)
         for point in start_blocks:
             self.map[point.y][point.x] = 1
 
@@ -24,9 +24,8 @@ class Board:
         return neighbours
 
     def new_gen(self):
-        self.kills_in_gen = 0
-        self.births_in_gen = 0
         new_gen = []
+        alive_cells = 0
         for y in range(self.height):
             row = []
             for x in range(self.width):
@@ -34,17 +33,17 @@ class Board:
                 neighbours = self.get_neighbours(Point(x, y))
                 if neighbours == 3 and not cell_alive:
                     row.append(1)
-                    self.births_in_gen += 1
+                    alive_cells += 1
                 elif neighbours in (2, 3) and cell_alive:
+                    alive_cells += 1
                     row.append(1)
-                elif neighbours > 3 and cell_alive:
-                    row.append(0)
-                    self.kills_in_gen += 1
                 else:
                     row.append(0)
 
 
             new_gen.append(row)
+        self.alive_cells_last_gen = self.alive_cells_this_gen
+        self.alive_cells_this_gen = alive_cells
         self.map = new_gen
 
 
@@ -53,14 +52,7 @@ class Board:
             self.map[projectile.location.y][projectile.location.x] = 1
 
     def was_explosion_gen(self):
-        if self.kills_in_gen == 0 and self.births_in_gen > 3:
-            return True
-        if self.kills_in_gen != 0:
-            return self.births_in_gen / (self.births_in_gen + self.kills_in_gen)  > 0.8
-        return False
+        return self.alive_cells_last_gen + self.alive_cells_last_gen * 0.1< self.alive_cells_this_gen
     def was_shrunk_gen(self):
-        if self.births_in_gen == 0 and self.kills_in_gen > 3:
-            return True
-        if self.births_in_gen != 0:
-            return self.kills_in_gen / (self.births_in_gen + self.kills_in_gen) > 0.7
-        return False
+       #return self.alive_cells_last_gen > self.alive_cells_this_gen + self.alive_cells_this_gen * 0.3
+       return False # until i have a good sound

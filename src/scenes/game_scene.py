@@ -4,8 +4,9 @@ import pygame as pg
 
 import projectile
 from Board import Board
+from settings import BACKGROUND_COLOR
 from src.Board import Board
-from src.levels.levels import level1
+from src.levels.levels import levels
 from src.scenes.scene import Scene
 from src.settings import WIDTH, HEIGHT, COLORS
 from src.snake import Snake
@@ -13,7 +14,7 @@ from src.utils import is_snake_collision
 
 
 class GameScene(Scene):
-    def __init__(self, screen):
+    def __init__(self, screen, level: int):
         super().__init__(screen)
         if not pg.mixer.get_init():
             pg.mixer.init()
@@ -25,11 +26,11 @@ class GameScene(Scene):
         self.more_kills_sound.set_volume(0.3)
         self.more_births_sound.set_volume(0.3)
         self.shoot_sound.set_volume(0.5)
-        self.board = Board(HEIGHT, WIDTH, level1)
+        self.board = Board(HEIGHT, WIDTH, levels[level])
         self.SQUARE_WIDTH = self.screen_width / WIDTH
         self.SQUARE_HEIGHT = self.screen_height / HEIGHT
         # TODO convert width and height to settings.py
-        self.snake = Snake(0, 50, 20)
+        self.snake = Snake(0, 2, 20)
         self.moves = []
         self.running = True
         self.projectiles = []
@@ -83,7 +84,7 @@ class GameScene(Scene):
 
 
     def draw(self):
-        self.screen.fill("black")
+        self.screen.fill(BACKGROUND_COLOR)
         for i in self.snake.body:
             pg.draw.rect(self.screen, "green",
                          pg.Rect(i.x * self.SQUARE_WIDTH, i.y * self.SQUARE_WIDTH, self.SQUARE_WIDTH, self.SQUARE_WIDTH))

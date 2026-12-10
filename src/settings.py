@@ -1,6 +1,8 @@
-WIDTH = 6 * 16
-HEIGHT = 6 * 10
+WIDTH = 5 * 16
+HEIGHT = 5 * 10
 
+
+BACKGROUND_COLOR = "#0E131F"
 COLORS = [
     "#00F5D4",  # Neon Cyan / Mint
     "#FF2A85",  # Hot Magenta / Pink
