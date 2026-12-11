@@ -17,6 +17,6 @@ uv run python -m main
 Choose the level with the left and right arrow keys. If you want to play the selected level, press **Space**.
 
 ### Gameplay
-- Use the arrow keys to select the direction of the snake.
+- Use the arrow keys or wasd to select the direction of the snake.
 - Use the **Space** key to fire a projectile. It will be viewed as a living cell in the Game of Life simulation.
 - Don't get hit by yourself or the Game of Life cells.

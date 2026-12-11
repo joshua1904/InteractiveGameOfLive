@@ -42,13 +42,13 @@ class GameScene(Scene):
             elif event.type == pg.KEYDOWN:
                 if event.key == pg.K_ESCAPE:
                     self.running = False
-                elif event.key == pg.K_LEFT:
+                elif event.key == pg.K_LEFT or event.key == pg.K_a:
                     self.moves.append('l')
-                elif event.key == pg.K_RIGHT:
+                elif event.key == pg.K_RIGHT or event.key == pg.K_d:
                     self.moves.append('r')
-                elif event.key == pg.K_UP:
+                elif event.key == pg.K_UP or event.key == pg.K_w:
                     self.moves.append('u')
-                elif event.key == pg.K_DOWN:
+                elif event.key == pg.K_DOWN or event.key == pg.K_s:
                     self.moves.append('d')
                 elif event.key == pg.K_SPACE:
                     self.projectiles.append(
