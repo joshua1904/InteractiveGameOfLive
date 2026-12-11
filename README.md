@@ -14,7 +14,7 @@ uv run python -m main
 
 ## How to Play
 ### Menu
-Choose the level with the left and right arrow keys. If you want to play the selected level, press **Space**.
+Choose the level with the left and right arrow keys. If you want to play the selected level, press **Space** or **e** if you want to play the endless mode
 
 ### Gameplay
 - Use the arrow keys or wasd to select the direction of the snake.

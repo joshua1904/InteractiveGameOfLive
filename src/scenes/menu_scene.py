@@ -22,6 +22,7 @@ class MenuScene(Scene):
         self.highscore_data = load_highscores()
         self.command_mode = ""
         self.command = ""
+        self.endless = False
 
     def handle_events(self, events):
         for event in events:
@@ -41,6 +42,10 @@ class MenuScene(Scene):
                 if event.key == pg.K_SPACE:
                     self.start_game = True
                     self.click_sound.play()
+                if event.unicode == "e":
+                    self.start_game = True
+                    self.endless=True
+                    self.click_sound.play()
                 if event.key == pg.K_ESCAPE:
                     self.command_mode = True
                     self.command = ""
@@ -51,7 +56,7 @@ class MenuScene(Scene):
         if self.command in (":q", ":wq"):
             return None
         from src.scenes.game_scene import GameScene
-        return GameScene(self.screen, self.selected_level) if self.start_game else self
+        return GameScene(self.screen, self.selected_level, self.endless) if self.start_game else self
 
     def draw(self):
         self.screen.fill(BACKGROUND_COLOR)

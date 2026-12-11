@@ -1,7 +1,10 @@
+import random
 import time
 
 import pygame as pg
 
+from levels.forms import forms
+from levels.levels import shift
 from settings import GRID_COLOR
 from src.projectile import Projectile
 
@@ -16,7 +19,7 @@ from src.utils import is_snake_collision
 
 
 class GameScene(Scene):
-    def __init__(self, screen, level: int):
+    def __init__(self, screen, level: int, endless: bool = False):
         super().__init__(screen)
         self.shoot_sound = pg.mixer.Sound("src/files/sounds/shoot.mp3")
         self.more_kills_sound = pg.mixer.Sound("src/files/sounds/damage.wav")
@@ -35,6 +38,11 @@ class GameScene(Scene):
         self.projectile_count = 0
         self.level = level
         self.background = self.get_grid_background()
+        self.next_form_to_spawn = []
+        self.endless = endless
+        self.spawntime = 0
+        self.current_time = self.start_time
+        self.difficulty = 0
 
     def handle_events(self, events):
         for event in events:
@@ -61,9 +69,12 @@ class GameScene(Scene):
 
 
     def update(self):
+        self.current_time = time.time()
         if not self.running:
             from src.scenes.menu_scene import MenuScene
             return MenuScene(self.screen)
+        if self.endless:
+            self.endless_update()
         self.projectiles = [i for i in self.projectiles if i.alive]
         self.board.merge_projectile(self.projectiles)
         self.board.new_gen()
@@ -80,7 +91,7 @@ class GameScene(Scene):
         if is_snake_collision(self.snake.body, self.board.map):
             from src.scenes.end_scene import EndScene
             return EndScene(self.screen, self.level, False, self.projectile_count)
-        if self.board.alive_cells_this_gen == 0:
+        if self.board.alive_cells_this_gen == 0 and not self.endless:
             from src.scenes.end_scene import EndScene
             return EndScene(self.screen, self.level, True, self.projectile_count)
         self.tick += 1
@@ -89,7 +100,7 @@ class GameScene(Scene):
 
     def draw(self):
         self.screen.blit(self.background, (0, 0))
-
+        self.draw_next_spawning_cells()
         # draw snake
         for i in self.snake.body:
             pg.draw.rect(
@@ -119,16 +130,31 @@ class GameScene(Scene):
                 )
         self.draw_text_overlay(self.screen)
     def draw_text_overlay(self, screen):
-        text_surf = BASE_FONT.render(f"Score: {self.projectile_count}", True, HUD_TEXT_COLOR)
-        text_rect = text_surf.get_rect(topright=(self.screen_width - 10, 10))
-        screen.blit(text_surf, text_rect)
-
+        if not self.endless:
+            text_surf = BASE_FONT.render(f"Score: {self.projectile_count}", True, HUD_TEXT_COLOR)
+            text_rect = text_surf.get_rect(topright=(self.screen_width - 10, 10))
+            screen.blit(text_surf, text_rect)
+        else:
+            text_surf = BASE_FONT.render(f"{int(self.current_time - self.start_time)}", True, HUD_TEXT_COLOR, 50)
+            text_rect = text_surf.get_rect(topright=(self.screen_width - 10, 10))
+            screen.blit(text_surf, text_rect)
+    def draw_next_spawning_cells(self):
+        if self.tick % 10:
+            for cell in self.next_form_to_spawn:
+                color = CELL_COLORS_BY_AGE["coming_soon"]
+                pg.draw.rect(
+                    self.screen,
+                    color,
+                    self.cell_rect(cell.x, cell.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
+                    width=4,
+                )
     def cell_rect(self, gx: int, gy: int, cell_w: float, cell_h: float, overlap: int = 0) -> pg.Rect:
         left = int(round(gx * cell_w))
         top = int(round(gy * cell_h))
         right = int(round((gx + 1) * cell_w)) + overlap
         bottom = int(round((gy + 1) * cell_h)) + overlap
         return pg.Rect(left, top, max(1, right - left), max(1, bottom - top))
+
     def get_grid_background(self):
         bg = pg.Surface((self.screen_width, self.screen_height))
         bg.fill(BACKGROUND_COLOR)
@@ -137,3 +163,17 @@ class GameScene(Scene):
         for i in range(HEIGHT):
             pg.draw.line(bg, GRID_COLOR, (0, i * self.SQUARE_WIDTH), (self.screen_width, i * self.SQUARE_WIDTH) )
         return bg
+
+    def spawn(self):
+        self.next_form_to_spawn = shift(random.choice(forms), random.randint(0, 50), random.randint(0, 50))
+
+    def endless_update(self):
+        if random.randint(1, 70- self.difficulty) == 70 - self.difficulty and not self.next_form_to_spawn:
+            self.spawn()
+            self.spawntime = self.current_time + 2
+        if self.current_time > self.spawntime:
+            for point in self.next_form_to_spawn:
+                self.board.add_point(point)
+            self.next_form_to_spawn = []
+            if self.difficulty < 60:
+                self.difficulty += 1

@@ -55,8 +55,10 @@ class Board:
             if projectile.location in self.map:
                 projectile.alive = False
                 continue
-            self.map[projectile.location] = 1
+            self.add_point(projectile.location)
 
+    def add_point(self, point: Point):
+        self.map[point] = 1
 
 
     def was_explosion_gen(self):

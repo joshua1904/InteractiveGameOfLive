@@ -3,6 +3,7 @@ import random
 
 import pygame as pg
 
+from settings import FRAMERATE
 from src.scenes.menu_scene import MenuScene
 
 ## pg setup
@@ -26,5 +27,5 @@ while True:
         break
     current_scene.draw()
     pg.display.flip()
-    clock.tick(24)  # limits FPS to 60
+    clock.tick(FRAMERATE)  # limits FPS to 60
 
