@@ -63,6 +63,7 @@ class GameScene(Scene):
         if not self.running:
             from src.scenes.menu_scene import MenuScene
             return MenuScene(self.screen)
+        self.projectiles = [i for i in self.projectiles if i.alive]
         self.board.merge_projectile(self.projectiles)
         self.board.new_gen()
         if self.board.was_explosion_gen():

@@ -48,7 +48,7 @@ class Board:
 
 
     def merge_projectile(self, projectiles: list[Projectile]):
-        for projectile in filter(lambda x: x.alive, projectiles):
+        for projectile in projectiles:
             if self.map[projectile.location.y][projectile.location.x] > 0:
                 projectile.alive = False
                 continue
