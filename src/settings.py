@@ -14,6 +14,7 @@ COLORS = [
     "#00BBF9",  # Bright Sky Blue
     "#FEE440",  # Laser Yellow (sparsam als Akzent)
 ]
+GRID_COLOR = "#161E31"
 MAX_AGE_FOR_COLOR = 5
 
 CELL_COLORS_BY_AGE = {
