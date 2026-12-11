@@ -9,7 +9,7 @@ You are a snake in a grid with a Game of Life simulation. Your goal is to interr
 ```bash
 uv init
 uv add pygame
-uv run python -m src.game
+uv run python -m main
 ```
 
 ## How to Play
