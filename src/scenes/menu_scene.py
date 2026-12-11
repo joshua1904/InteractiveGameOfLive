@@ -2,7 +2,7 @@ import pygame as pg
 
 from src.levels.levels import levels
 from src.scenes.scene import Scene
-from src.settings import BACKGROUND_COLOR, BASE_FONT
+from src.settings import BACKGROUND_COLOR, BASE_FONT, COMMAND_ALPHABET
 from src.utils import load_highscores, get_from_highscore
 
 
@@ -20,6 +20,8 @@ class MenuScene(Scene):
         self.max_level = len(levels) - 1
         self.click_sound = pg.mixer.Sound("src/files/sounds/click.wav")
         self.highscore_data = load_highscores()
+        self.command_mode = ""
+        self.command = ""
 
     def handle_events(self, events):
         for event in events:
@@ -39,7 +41,15 @@ class MenuScene(Scene):
                 if event.key == pg.K_SPACE:
                     self.start_game = True
                     self.click_sound.play()
+                if event.key == pg.K_ESCAPE:
+                    self.command_mode = True
+                    self.command = ""
+                if self.command_mode:
+                    print(self.command)
+                    self.command += event.unicode if event.unicode in COMMAND_ALPHABET else ""
     def update(self):
+        if self.command in (":q", ":wq"):
+            return None
         from src.scenes.game_scene import GameScene
         return GameScene(self.screen, self.selected_level) if self.start_game else self
 

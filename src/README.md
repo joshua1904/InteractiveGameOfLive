@@ -4,7 +4,7 @@
 You are a snake in a grid with a Game of Life simulation. Your goal is to interrupt this simulation by manipulating it so that no cells survive.
 
 ## Setup with `uv`
-
+1. Set your Screen Aspect Ratio (e.g., 16:9) in settings.py (sorry not automated yet)
 2. Initialize the project, install `pygame`, and run the game:
 ```bash
 uv init

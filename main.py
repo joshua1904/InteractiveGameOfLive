@@ -22,6 +22,8 @@ while True:
     # Check pygame.QUIT here...pg.display.flip()
     current_scene.handle_events(events)
     current_scene = current_scene.update()
+    if not current_scene:
+        break
     current_scene.draw()
     pg.display.flip()
     clock.tick(20)  # limits FPS to 60

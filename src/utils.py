@@ -49,7 +49,6 @@ class Point:
 
 def is_snake_collision(body: list[Point], grid: list[list[int]]) -> bool:
     for part in body:
-        print(part)
         if grid[part.y][part.x]:
             return True
     return len(body) != len(set(body))
