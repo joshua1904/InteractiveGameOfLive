@@ -1,5 +1,13 @@
+import json
 from dataclasses import dataclass
+from pathlib import Path
+
 from src.settings import WIDTH, HEIGHT
+
+
+SCORE_HIGHSCORE_KEY = "SCORE"
+
+
 
 @dataclass(frozen=True)
 class Point:
@@ -45,4 +53,35 @@ def is_snake_collision(body: list[Point], grid: list[list[int]]) -> bool:
         if grid[part.y][part.x]:
             return True
     return len(body) != len(set(body))
+def write_highscore(data: dict):
+    with open("game_data/highscore.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=True)
 
+def load_highscores():
+    save_dir = Path("game_data")
+    if not save_dir.exists():
+        save_dir.mkdir(parents=True, exist_ok=True)
+    if not Path("game_data/highscore.json").exists():
+       write_highscore({})
+    with open("game_data/highscore.json", "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def get_from_highscore(data: dict, level: int) -> int:
+    if str(level) in data:
+        return data[str(level)][SCORE_HIGHSCORE_KEY]
+    return 0
+
+
+def write_score_if_highscore(score: int, level: int) -> bool:
+    highscore_data = load_highscores()
+    current_highscore = get_from_highscore(highscore_data, level)
+    if score < current_highscore or current_highscore == 0:
+        if level in highscore_data:
+            highscore_data[str(level)][SCORE_HIGHSCORE_KEY] = score
+        else:
+            highscore_data[str(level)] = {SCORE_HIGHSCORE_KEY: score}
+        write_highscore(highscore_data)
+        return True
+    return False
+
+        

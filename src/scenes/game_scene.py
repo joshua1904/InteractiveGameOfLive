@@ -1,10 +1,12 @@
-import random
+import time
 
 import pygame as pg
 
 import projectile
 from Board import Board
-from settings import BACKGROUND_COLOR, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR
+from scenes.end_scene import EndScene
+from settings import BACKGROUND_COLOR, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR, SNAKE_COLOR, PROJECTILE_COLOR, BASE_FONT, \
+    HUD_TEXT_COLOR
 from src.Board import Board
 from src.levels.levels import levels
 from src.scenes.scene import Scene
@@ -16,10 +18,6 @@ from src.utils import is_snake_collision
 class GameScene(Scene):
     def __init__(self, screen, level: int):
         super().__init__(screen)
-        if not pg.mixer.get_init():
-            pg.mixer.init()
-
-            # Load sound effects once (update paths to match your assets folder)
         self.shoot_sound = pg.mixer.Sound("files/sounds/shoot.mp3")
         self.more_kills_sound = pg.mixer.Sound("files/sounds/damage.wav")
         self.more_births_sound = pg.mixer.Sound("files/sounds/portal.wav")
@@ -29,12 +27,14 @@ class GameScene(Scene):
         self.board = Board(HEIGHT, WIDTH, levels[level])
         self.SQUARE_WIDTH = self.screen_width / WIDTH
         self.SQUARE_HEIGHT = self.screen_height / HEIGHT
-        # TODO convert width and height to settings.py
         self.snake = Snake(0, 2, 20)
         self.moves = []
         self.running = True
         self.projectiles = []
         self.tick = 0
+        self.start_time = time.time()
+        self.projectile_count = 0
+        self.level = level
 
     def handle_events(self, events):
         for event in events:
@@ -55,13 +55,14 @@ class GameScene(Scene):
                     self.projectiles.append(
                         projectile.Projectile(self.snake.head.point_after_move(self.snake.direction), self.snake.direction))
                     self.shoot_sound.play()
+                    self.projectile_count += 1
                 if len(self.moves) > 1 and self.moves[-1] == self.moves[-2]:
                     self.moves.pop()
 
 
     def update(self):
         if not self.running:
-            from src.scenes.menu import MenuScene
+            from src.scenes.menu_scene import MenuScene
             return MenuScene(self.screen)
         self.board.merge_projectile(self.projectiles)
         self.board.new_gen()
@@ -69,7 +70,6 @@ class GameScene(Scene):
             self.more_births_sound.play()
         if self.board.was_shrunk_gen():
             self.more_kills_sound.play()
-
         if self.tick % 2 == 0:
             if self.moves:
                 self.snake.set_direction(self.moves.pop(0))
@@ -77,8 +77,11 @@ class GameScene(Scene):
         for projectile in self.projectiles:
             projectile.move()
         if is_snake_collision(self.snake.body, self.board.map):
-            from src.scenes.menu import MenuScene
-            return MenuScene(self.screen)
+            from src.scenes.end_scene import EndScene
+            return EndScene(self.screen, self.level, False, self.projectile_count)
+        if self.board.alive_cells_this_gen == 0:
+            from src.scenes.end_scene import EndScene
+            return EndScene(self.screen, self.level, True, self.projectile_count)
         self.tick += 1
         return self
 
@@ -86,21 +89,23 @@ class GameScene(Scene):
     def draw(self):
         self.screen.fill(BACKGROUND_COLOR)
         for i in self.snake.body:
-            pg.draw.rect(self.screen, "green",
+            pg.draw.rect(self.screen, SNAKE_COLOR,
                          pg.Rect(i.x * self.SQUARE_WIDTH, i.y * self.SQUARE_WIDTH, self.SQUARE_WIDTH, self.SQUARE_WIDTH))
         for i in self.projectiles:
             if not i.alive:
                 continue
-            pg.draw.rect(self.screen, "orange",
+            pg.draw.rect(self.screen, PROJECTILE_COLOR,
                          pg.Rect(i.location.x * self.SQUARE_WIDTH, i.location.y * self.SQUARE_WIDTH, self.SQUARE_WIDTH,
                                  self.SQUARE_WIDTH))
         for y in range(self.board.height):
             for x in range(self.board.width):
-
                 age = self.board.map[y][x]
-
                 if age >= 1:
-                    print(age)
                     color = CELL_COLORS_BY_AGE[age] if age <= MAX_AGE_FOR_COLOR else CELL_COLORS_BY_AGE["default"]
                     pg.draw.rect(self.screen, color,
                                  pg.Rect(x * self.SQUARE_WIDTH, y * self.SQUARE_WIDTH, self.SQUARE_WIDTH, self.SQUARE_WIDTH))
+        self.draw_text_overlay(self.screen)
+    def draw_text_overlay(self, screen):
+        text_surf = BASE_FONT.render(f"Score: {self.projectile_count}", True, HUD_TEXT_COLOR)
+        text_rect = text_surf.get_rect(topright=(self.screen_width - 10, 10))
+        screen.blit(text_surf, text_rect)

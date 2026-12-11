@@ -3,14 +3,14 @@ import random
 
 import pygame as pg
 from src.scenes.game_scene import GameScene
-from src.scenes.menu import MenuScene
+from src.scenes.menu_scene import MenuScene
 
 ## pg setup
 
 pg.init()
 
-#screen = pg.display.set_mode((0, 0), pg.FULLSCREEN)
-screen = pg.display.set_mode((1280, 720))
+screen = pg.display.set_mode((0, 0), pg.FULLSCREEN)
+#screen = pg.display.set_mode((1280, 720))
 
 clock = pg.time.Clock()
 

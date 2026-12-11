@@ -1,10 +1,12 @@
-from collections import defaultdict
+import pygame
 
 WIDTH = 5 * 16
 HEIGHT = 5 * 10
 
 
 BACKGROUND_COLOR = "#0E131F"
+SNAKE_COLOR = "#3B82F6"
+PROJECTILE_COLOR = "#E879F9"
 COLORS = [
     "#00F5D4",  # Neon Cyan / Mint
     "#FF2A85",  # Hot Magenta / Pink
@@ -23,3 +25,10 @@ CELL_COLORS_BY_AGE = {
     5: "#155E75",
     "default": "#164E63"
 }
+pygame.font.init()
+BASE_FONT = pygame.font.SysFont(None, 50)
+HUD_TEXT_COLOR = "#BAE6FD"
+
+
+
+END_SCENE_INSTRUCTION = "PRESS SPACE TO RESTART OR BACKSPACE TO RETURN TO MENU"
