@@ -101,13 +101,11 @@ class GameScene(Scene):
                          pg.Rect(i.location.x * self.SQUARE_WIDTH, i.location.y * self.SQUARE_WIDTH, self.SQUARE_WIDTH,
                                  self.SQUARE_WIDTH))
         # draw cells
-        for y in range(self.board.height):
-            for x in range(self.board.width):
-                age = self.board.map[y][x]
+        for cell, age in self.board.map.items():
                 if age >= 1:
                     color = CELL_COLORS_BY_AGE[age] if age <= MAX_AGE_FOR_COLOR else CELL_COLORS_BY_AGE["default"]
                     pg.draw.rect(self.screen, color,
-                                 pg.Rect(x * self.SQUARE_WIDTH, y * self.SQUARE_WIDTH, self.SQUARE_WIDTH, self.SQUARE_WIDTH))
+                                 pg.Rect(cell.x * self.SQUARE_WIDTH, cell.y * self.SQUARE_WIDTH, self.SQUARE_WIDTH, self.SQUARE_WIDTH))
 
         self.draw_text_overlay(self.screen)
     def draw_text_overlay(self, screen):

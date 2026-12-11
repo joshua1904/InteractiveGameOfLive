@@ -47,9 +47,9 @@ class Point:
         return self
 
 
-def is_snake_collision(body: list[Point], grid: list[list[int]]) -> bool:
+def is_snake_collision(body: list[Point], grid: dict[Point, int]) -> bool:
     for part in body:
-        if grid[part.y][part.x]:
+        if part in grid:
             return True
     return len(body) != len(set(body))
 def write_highscore(data: dict):
