@@ -1,9 +1,9 @@
 import pygame as pg
 
-from scenes.menu_scene import MenuScene
-from scenes.scene import Scene
-from settings import BASE_FONT, END_SCENE_INSTRUCTION
-from utils import write_score_if_highscore
+from src.scenes.menu_scene import MenuScene
+from src.scenes.scene import Scene
+from src.settings import BASE_FONT, END_SCENE_INSTRUCTION
+from src.utils import write_score_if_highscore
 
 
 class EndScene(Scene):
@@ -20,14 +20,13 @@ class EndScene(Scene):
         self.tick = 0
         self.end_text = BASE_FONT.render(END_SCENE_INSTRUCTION, True, "red")
         if not won:
-            write_score_if_highscore(score, level)
-            self.sound = pg.mixer.Sound("files/sounds/game_over.mp3")
-            bg_raw = pg.image.load("files/pictures/game_over.png").convert()
+            self.sound = pg.mixer.Sound("src/files/sounds/game_over.mp3")
+            bg_raw = pg.image.load("src/files/pictures/game_over.png").convert()
             self.background = pg.transform.smoothscale(bg_raw, (self.screen_width, self.screen_height))
         else:
             write_score_if_highscore(score, level)
-            self.sound = pg.mixer.Sound("files/sounds/game_won.mp3")
-            bg_raw = pg.image.load("files/pictures/win.png").convert()
+            self.sound = pg.mixer.Sound("src/files/sounds/game_won.mp3")
+            bg_raw = pg.image.load("src/files/pictures/win.png").convert()
             self.background = pg.transform.smoothscale(bg_raw, (self.screen_width, self.screen_height))
         self.sound.play()
         self.end_text_rect = self.end_text.get_rect(centerx=self.screen_width // 2, top=self.screen_height - 50)

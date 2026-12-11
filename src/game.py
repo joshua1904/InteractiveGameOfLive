@@ -2,7 +2,7 @@
 import random
 
 import pygame as pg
-from src.scenes.game_scene import GameScene
+
 from src.scenes.menu_scene import MenuScene
 
 ## pg setup

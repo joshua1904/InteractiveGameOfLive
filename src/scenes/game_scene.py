@@ -2,10 +2,9 @@ import time
 
 import pygame as pg
 
-import projectile
-from Board import Board
-from scenes.end_scene import EndScene
-from settings import BACKGROUND_COLOR, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR, SNAKE_COLOR, PROJECTILE_COLOR, BASE_FONT, \
+from src.projectile import Projectile
+
+from src.settings import BACKGROUND_COLOR, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR, SNAKE_COLOR, PROJECTILE_COLOR, BASE_FONT, \
     HUD_TEXT_COLOR
 from src.Board import Board
 from src.levels.levels import levels
@@ -18,9 +17,9 @@ from src.utils import is_snake_collision
 class GameScene(Scene):
     def __init__(self, screen, level: int):
         super().__init__(screen)
-        self.shoot_sound = pg.mixer.Sound("files/sounds/shoot.mp3")
-        self.more_kills_sound = pg.mixer.Sound("files/sounds/damage.wav")
-        self.more_births_sound = pg.mixer.Sound("files/sounds/portal.wav")
+        self.shoot_sound = pg.mixer.Sound("src/files/sounds/shoot.mp3")
+        self.more_kills_sound = pg.mixer.Sound("src/files/sounds/damage.wav")
+        self.more_births_sound = pg.mixer.Sound("src/files/sounds/portal.wav")
         self.more_kills_sound.set_volume(0.3)
         self.more_births_sound.set_volume(0.3)
         self.shoot_sound.set_volume(0.5)
@@ -53,7 +52,7 @@ class GameScene(Scene):
                     self.moves.append('d')
                 elif event.key == pg.K_SPACE:
                     self.projectiles.append(
-                        projectile.Projectile(self.snake.head.point_after_move(self.snake.direction), self.snake.direction))
+                        Projectile(self.snake.head.point_after_move(self.snake.direction), self.snake.direction))
                     self.shoot_sound.play()
                     self.projectile_count += 1
                 if len(self.moves) > 1 and self.moves[-1] == self.moves[-2]:

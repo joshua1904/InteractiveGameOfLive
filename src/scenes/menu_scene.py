@@ -1,9 +1,9 @@
 import pygame as pg
 
-from levels.levels import levels
-from scenes.scene import Scene
-from settings import BACKGROUND_COLOR, BASE_FONT
-from utils import load_highscores, get_from_highscore
+from src.levels.levels import levels
+from src.scenes.scene import Scene
+from src.settings import BACKGROUND_COLOR, BASE_FONT
+from src.utils import load_highscores, get_from_highscore
 
 
 class MenuScene(Scene):
@@ -18,7 +18,7 @@ class MenuScene(Scene):
         self.level_rect.center = (self.screen_width // 2, self.screen_height // 2)
         self.level_font = pg.font.SysFont(None, 200)
         self.max_level = len(levels) - 1
-        self.click_sound = pg.mixer.Sound("files/sounds/click.wav")
+        self.click_sound = pg.mixer.Sound("src/files/sounds/click.wav")
         self.highscore_data = load_highscores()
 
     def handle_events(self, events):

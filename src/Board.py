@@ -1,5 +1,5 @@
-from projectile import Projectile
-from utils import Point
+from src.projectile import Projectile
+from src.utils import Point
 class Board:
     def __init__(self, height: int, width: int, start_blocks: list[Point] ):
         self.height = height

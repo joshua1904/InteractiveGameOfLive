@@ -1,4 +1,4 @@
-from utils import Point
+from src.utils import Point
 
 
 class Projectile:
