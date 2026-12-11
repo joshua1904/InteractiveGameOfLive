@@ -34,6 +34,7 @@ class GameScene(Scene):
         self.start_time = time.time()
         self.projectile_count = 0
         self.level = level
+        self.background = self.get_grid_background()
 
     def handle_events(self, events):
         for event in events:
@@ -87,35 +88,52 @@ class GameScene(Scene):
 
 
     def draw(self):
-        self.screen.fill(BACKGROUND_COLOR)
-        self.draw_grid()
+        self.screen.blit(self.background, (0, 0))
+
         # draw snake
         for i in self.snake.body:
-            pg.draw.rect(self.screen, SNAKE_COLOR,
-                         pg.Rect(i.x * self.SQUARE_WIDTH, i.y * self.SQUARE_WIDTH, self.SQUARE_WIDTH, self.SQUARE_WIDTH))
+            pg.draw.rect(
+                self.screen,
+                SNAKE_COLOR,
+                self.cell_rect(i.x, i.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
+            )
+
         # draw projectiles
         for i in self.projectiles:
             if not i.alive:
                 continue
-            pg.draw.rect(self.screen, PROJECTILE_COLOR,
-                         pg.Rect(i.location.x * self.SQUARE_WIDTH, i.location.y * self.SQUARE_WIDTH, self.SQUARE_WIDTH,
-                                 self.SQUARE_WIDTH))
+            pg.draw.rect(
+                self.screen,
+                PROJECTILE_COLOR,
+                self.cell_rect(i.location.x, i.location.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
+            )
+
         # draw cells
         for cell, age in self.board.map.items():
-                if age >= 1:
-                    color = CELL_COLORS_BY_AGE[age] if age <= MAX_AGE_FOR_COLOR else CELL_COLORS_BY_AGE["default"]
-                    pg.draw.rect(self.screen, color,
-                                 pg.Rect(cell.x * self.SQUARE_WIDTH, cell.y * self.SQUARE_WIDTH, self.SQUARE_WIDTH, self.SQUARE_WIDTH))
-
+            if age >= 1:
+                color = CELL_COLORS_BY_AGE[age] if age <= MAX_AGE_FOR_COLOR else CELL_COLORS_BY_AGE["default"]
+                pg.draw.rect(
+                    self.screen,
+                    color,
+                    self.cell_rect(cell.x, cell.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
+                )
         self.draw_text_overlay(self.screen)
     def draw_text_overlay(self, screen):
         text_surf = BASE_FONT.render(f"Score: {self.projectile_count}", True, HUD_TEXT_COLOR)
         text_rect = text_surf.get_rect(topright=(self.screen_width - 10, 10))
         screen.blit(text_surf, text_rect)
 
-    def draw_grid(self):
+    def cell_rect(self, gx: int, gy: int, cell_w: float, cell_h: float, overlap: int = 0) -> pg.Rect:
+        left = int(round(gx * cell_w))
+        top = int(round(gy * cell_h))
+        right = int(round((gx + 1) * cell_w)) + overlap
+        bottom = int(round((gy + 1) * cell_h)) + overlap
+        return pg.Rect(left, top, max(1, right - left), max(1, bottom - top))
+    def get_grid_background(self):
+        bg = pg.Surface((self.screen_width, self.screen_height))
+        bg.fill(BACKGROUND_COLOR)
         for i in range(WIDTH):
-            pg.draw.line(self.screen, GRID_COLOR, (self.SQUARE_WIDTH * i, 0), (self.SQUARE_WIDTH * i, self.screen_height) )
+            pg.draw.line(bg, GRID_COLOR, (self.SQUARE_WIDTH * i, 0), (self.SQUARE_WIDTH * i, self.screen_height) )
         for i in range(HEIGHT):
-            pg.draw.line(self.screen, GRID_COLOR, (0, i * self.SQUARE_WIDTH), (self.screen_width, i * self.SQUARE_WIDTH) )
-
+            pg.draw.line(bg, GRID_COLOR, (0, i * self.SQUARE_WIDTH), (self.screen_width, i * self.SQUARE_WIDTH) )
+        return bg
