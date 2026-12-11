@@ -26,5 +26,5 @@ while True:
         break
     current_scene.draw()
     pg.display.flip()
-    clock.tick(20)  # limits FPS to 60
+    clock.tick(24)  # limits FPS to 60
 
