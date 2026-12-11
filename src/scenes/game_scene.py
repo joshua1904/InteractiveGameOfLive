@@ -26,7 +26,7 @@ class GameScene(Scene):
         self.shoot_sound.set_volume(0.5)
         self.board = Board(HEIGHT, WIDTH, levels[level])
         self.SQUARE_WIDTH = self.screen_width / WIDTH
-        self.snake = Snake(0, 2, 20)
+        self.snake = Snake(0, 2, 15)
         self.moves = []
         self.running = True
         self.projectiles = []

@@ -49,7 +49,12 @@ class Board:
 
     def merge_projectile(self, projectiles: list[Projectile]):
         for projectile in filter(lambda x: x.alive, projectiles):
+            if self.map[projectile.location.y][projectile.location.x] > 0:
+                projectile.alive = False
+                continue
             self.map[projectile.location.y][projectile.location.x] = 1
+
+
 
     def was_explosion_gen(self):
         return self.alive_cells_last_gen + self.alive_cells_last_gen * 0.1< self.alive_cells_this_gen
