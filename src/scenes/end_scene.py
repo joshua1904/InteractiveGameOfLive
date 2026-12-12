@@ -4,12 +4,12 @@ from settings import FRAMERATE
 from src.scenes.menu_scene import MenuScene
 from src.scenes.scene import Scene
 from src.settings import BASE_FONT, END_SCENE_INSTRUCTION
-from src.utils import write_score_if_highscore
+from src.utils import write_score_if_highscore, write_time_score_if_highscore
 
 
 class EndScene(Scene):
 
-    def __init__(self, screen, level: int, won:int , score: int, endless: bool = False):
+    def __init__(self, screen, level: int, won:int , score: int, time: int, endless: bool = False):
         super().__init__(screen)
         self.screen = screen
         self.level = level
@@ -22,6 +22,7 @@ class EndScene(Scene):
         self.end_text = BASE_FONT.render(END_SCENE_INSTRUCTION, True, "red")
         self.endless = endless
         if not won:
+            write_time_score_if_highscore(time, level, endless)
             self.sound = pg.mixer.Sound("src/files/sounds/game_over.mp3")
             bg_raw = pg.image.load("src/files/pictures/game_over.png").convert()
             self.background = pg.transform.smoothscale(bg_raw, (self.screen_width, self.screen_height))

@@ -6,7 +6,7 @@ from src.settings import WIDTH, HEIGHT
 
 
 SCORE_HIGHSCORE_KEY = "SCORE"
-
+ENDLESS_HIGHSCORE_KEY = "ENDLESS"
 
 
 @dataclass(frozen=True)
@@ -65,15 +65,24 @@ def load_highscores():
     with open("src/game_data/highscore.json", "r", encoding="utf-8") as f:
         return json.load(f)
 
-def get_from_highscore(data: dict, level: int) -> int:
+def get_from_highscore_normal(data: dict, level: int) -> int:
     if str(level) in data:
-        return data[str(level)][SCORE_HIGHSCORE_KEY]
+        if SCORE_HIGHSCORE_KEY in data[str(level)]:
+            return data[str(level)][SCORE_HIGHSCORE_KEY]
     return 0
-
+def get_from_highscore_endless(data: dict, level: int) -> int:
+    if str(level) in data:
+        if ENDLESS_HIGHSCORE_KEY in data[str(level)]:
+            return data[str(level)][ENDLESS_HIGHSCORE_KEY]
+    return 0
+def get_from_highscore(data: dict, level: int, endless: bool):
+    if endless:
+        return get_from_highscore_endless(data, level)
+    return get_from_highscore_normal(data, level)
 
 def write_score_if_highscore(score: int, level: int) -> bool:
     highscore_data = load_highscores()
-    current_highscore = get_from_highscore(highscore_data, level)
+    current_highscore = get_from_highscore_normal(highscore_data, level)
     if score < current_highscore or current_highscore == 0:
         if level in highscore_data:
             highscore_data[str(level)][SCORE_HIGHSCORE_KEY] = score
@@ -83,4 +92,16 @@ def write_score_if_highscore(score: int, level: int) -> bool:
         return True
     return False
 
-        
+def write_time_score_if_highscore(time:int, level: int, endless: bool):
+    if not endless:
+        return False
+    highscore_data = load_highscores()
+    current_highscore = get_from_highscore_endless(highscore_data, level)
+    if time > current_highscore:
+        if level in highscore_data:
+            highscore_data[str(level)][ENDLESS_HIGHSCORE_KEY] = time
+        else:
+            highscore_data[str(level)] = {ENDLESS_HIGHSCORE_KEY: time}
+        write_highscore(highscore_data)
+        return True
+    return False

@@ -90,10 +90,10 @@ class GameScene(Scene):
             projectile.move()
         if is_snake_collision(self.snake.body, self.board.map):
             from src.scenes.end_scene import EndScene
-            return EndScene(self.screen, self.level, False, self.projectile_count, self.endless)
+            return EndScene(self.screen, self.level, False, self.projectile_count, int( self.current_time- self.start_time), self.endless)
         if self.board.alive_cells_this_gen == 0 and not self.endless:
             from src.scenes.end_scene import EndScene
-            return EndScene(self.screen, self.level, True, self.projectile_count)
+            return EndScene(self.screen, self.level, True, self.projectile_count, int(self.current_time- self.start_time))
         self.tick += 1
         return self
 

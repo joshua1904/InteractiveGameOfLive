@@ -3,7 +3,7 @@ import pygame as pg
 from src.levels.levels import levels
 from src.scenes.scene import Scene
 from src.settings import BACKGROUND_COLOR, BASE_FONT, COMMAND_ALPHABET
-from src.utils import load_highscores, get_from_highscore
+from src.utils import load_highscores, get_from_highscore_normal, get_from_highscore
 
 
 class MenuScene(Scene):
@@ -17,6 +17,7 @@ class MenuScene(Scene):
         self.level_rect = pg.Rect(0, 0, box_size, box_size)
         self.level_rect.center = (self.screen_width // 2, self.screen_height // 2)
         self.level_font = pg.font.SysFont(None, 200)
+        self.heading_font = pg.font.SysFont(None, 300)
         self.max_level = len(levels) - 1
         self.click_sound = pg.mixer.Sound("src/files/sounds/click.wav")
         self.highscore_data = load_highscores()
@@ -42,15 +43,13 @@ class MenuScene(Scene):
                 if event.key == pg.K_SPACE:
                     self.start_game = True
                     self.click_sound.play()
-                if event.unicode == "e":
-                    self.start_game = True
-                    self.endless=True
+                if event.key == pg.K_TAB:
+                    self.endless = not self.endless
                     self.click_sound.play()
                 if event.key == pg.K_ESCAPE:
                     self.command_mode = True
                     self.command = ""
                 if self.command_mode:
-                    print(self.command)
                     self.command += event.unicode if event.unicode in COMMAND_ALPHABET else ""
     def update(self):
         if self.command in (":q", ":wq"):
@@ -66,6 +65,11 @@ class MenuScene(Scene):
         top_padding = 18
         bottom_padding = 18
 
+        heading = "SNAKE OF LIFE" if not self.endless else "SNAKE OF LIFE (ENDLESS)"
+        heading_surf = self.heading_font.render(heading, True, "#155E75")
+        heading_rect = heading_surf.get_rect(midtop=(self.screen.get_width() // 2, 50))
+        self.screen.blit(heading_surf, heading_rect)
+
         # Text oben im Quadrat
         top_surf = BASE_FONT.render("LEVEL", True, "#BAE6FD")
         top_rect = top_surf.get_rect(
@@ -79,7 +83,7 @@ class MenuScene(Scene):
         self.screen.blit(text_surf, text_rect)
 
         # Text unten im Quadrat
-        bottom_surf = BASE_FONT.render(f"HIGHSCORE: {get_from_highscore(self.highscore_data, self.selected_level)}", True, "#BAE6FD")
+        bottom_surf = BASE_FONT.render(f"HIGHSCORE: {get_from_highscore(self.highscore_data, self.selected_level, self.endless)}", True, "#BAE6FD")
         bottom_rect = bottom_surf.get_rect(
             midbottom=(self.level_rect.centerx, self.level_rect.bottom - bottom_padding)
         )
