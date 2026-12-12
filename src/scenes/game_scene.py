@@ -100,7 +100,6 @@ class GameScene(Scene):
 
     def draw(self):
         self.screen.blit(self.background, (0, 0))
-        self.draw_next_spawning_cells()
         # draw snake
         for i in self.snake.body:
             pg.draw.rect(
@@ -129,6 +128,7 @@ class GameScene(Scene):
                     self.cell_rect(cell.x, cell.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
                 )
         self.draw_text_overlay(self.screen)
+        self.draw_next_spawning_cells()
     def draw_text_overlay(self, screen):
         if not self.endless:
             text_surf = BASE_FONT.render(f"Score: {self.projectile_count}", True, HUD_TEXT_COLOR)
