@@ -23,7 +23,8 @@ class GameScene(Scene):
         super().__init__(screen)
         self.shoot_sound = pg.mixer.Sound("src/files/sounds/shoot.mp3")
         self.more_kills_sound = pg.mixer.Sound("src/files/sounds/damage.wav")
-        self.more_births_sound = pg.mixer.Sound("src/files/sounds/portal.wav")
+        self.more_births_sound = pg.mixer.Sound("src/files/sounds/grow.mp3")
+        self.spawn_sound = pg.mixer.Sound("src/files/sounds/spawn.mp3")
         self.more_kills_sound.set_volume(0.3)
         self.more_births_sound.set_volume(0.3)
         self.shoot_sound.set_volume(0.5)
@@ -170,6 +171,7 @@ class GameScene(Scene):
     def endless_update(self):
         if random.randint(1, 70- self.difficulty) == 70 - self.difficulty and not self.next_form_to_spawn:
             self.spawn()
+            self.spawn_sound.play()
             self.spawntime = self.current_time + 2
         if self.current_time > self.spawntime:
             for point in self.next_form_to_spawn:
