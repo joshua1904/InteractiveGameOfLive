@@ -1,5 +1,6 @@
 import pygame as pg
 
+from settings import FRAMERATE
 from src.scenes.menu_scene import MenuScene
 from src.scenes.scene import Scene
 from src.settings import BASE_FONT, END_SCENE_INSTRUCTION
@@ -8,7 +9,7 @@ from src.utils import write_score_if_highscore
 
 class EndScene(Scene):
 
-    def __init__(self, screen, level: int, won:int , score: int):
+    def __init__(self, screen, level: int, won:int , score: int, endless: bool = False):
         super().__init__(screen)
         self.screen = screen
         self.level = level
@@ -19,6 +20,7 @@ class EndScene(Scene):
         self.go_to_menu = False
         self.tick = 0
         self.end_text = BASE_FONT.render(END_SCENE_INSTRUCTION, True, "red")
+        self.endless = endless
         if not won:
             self.sound = pg.mixer.Sound("src/files/sounds/game_over.mp3")
             bg_raw = pg.image.load("src/files/pictures/game_over.png").convert()
@@ -40,14 +42,14 @@ class EndScene(Scene):
 
 
     def update(self):
-        if self.tick < 50:
+        if self.tick <  FRAMERATE:
             self.tick += 1
         else:
             self.tick = 0
         if self.start_game:
             from src.scenes.game_scene import GameScene
             self.sound.stop()
-            return GameScene(self.screen, self.level)
+            return GameScene(self.screen, self.level, self.endless)
         elif self.go_to_menu:
             self.sound.stop()
             return MenuScene(self.screen)
@@ -57,5 +59,5 @@ class EndScene(Scene):
     def draw(self):
         self.screen.fill((25, 25, 45))
         self.screen.blit(self.background, (0,0))
-        if self.tick > 25:
+        if self.tick > FRAMERATE / 2:
             self.screen.blit(self.end_text, self.end_text_rect)
