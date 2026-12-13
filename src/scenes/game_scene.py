@@ -107,7 +107,7 @@ class GameScene(Scene):
                 self.screen,
                 SNAKE_COLOR,
                 (i.x * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 2, i.y * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 2),
-                self.SQUARE_WIDTH / 2,
+                self.SQUARE_WIDTH / 2 + self.SQUARE_WIDTH * 5/100,
             )
 
         # draw projectiles
