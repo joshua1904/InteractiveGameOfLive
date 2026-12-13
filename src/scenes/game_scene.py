@@ -103,20 +103,22 @@ class GameScene(Scene):
         self.screen.blit(self.background, (0, 0))
         # draw snake
         for i in self.snake.body:
-            pg.draw.rect(
+            pg.draw.circle(
                 self.screen,
                 SNAKE_COLOR,
-                self.cell_rect(i.x, i.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
+                (i.x * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 2, i.y * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 2),
+                self.SQUARE_WIDTH / 2,
             )
 
         # draw projectiles
         for i in self.projectiles:
             if not i.alive:
                 continue
-            pg.draw.rect(
+            pg.draw.circle(
                 self.screen,
                 PROJECTILE_COLOR,
-                self.cell_rect(i.location.x, i.location.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
+                (i.location.x * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 3, i.location.y * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 2),
+                self.SQUARE_WIDTH / 3,
             )
 
         # draw cells

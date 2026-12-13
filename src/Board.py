@@ -62,7 +62,7 @@ class Board:
 
 
     def was_explosion_gen(self):
-        return self.alive_cells_last_gen + self.alive_cells_last_gen * 0.1< self.alive_cells_this_gen
+        return self.alive_cells_last_gen + self.alive_cells_last_gen * 0.20 < self.alive_cells_this_gen
     def was_shrunk_gen(self):
        #return self.alive_cells_last_gen > self.alive_cells_this_gen + self.alive_cells_this_gen * 0.3
        return False # until i have a good sound
