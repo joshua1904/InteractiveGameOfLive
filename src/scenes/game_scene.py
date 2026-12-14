@@ -8,8 +8,14 @@ from levels.levels import shift
 from settings import GRID_COLOR
 from objects.projectile import Projectile
 
-from src.settings import BACKGROUND_COLOR, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR, PROJECTILE_COLOR, BASE_FONT, \
-    HUD_TEXT_COLOR
+from src.settings import (
+    BACKGROUND_COLOR,
+    CELL_COLORS_BY_AGE,
+    MAX_AGE_FOR_COLOR,
+    PROJECTILE_COLOR,
+    BASE_FONT,
+    HUD_TEXT_COLOR,
+)
 from objects.Board import Board
 from src.levels.levels import levels
 from src.scenes.scene import Scene
@@ -53,26 +59,30 @@ class GameScene(Scene):
                 if event.key == pg.K_ESCAPE:
                     self.running = False
                 elif event.key == pg.K_LEFT or event.key == pg.K_a:
-                    self.moves.append('l')
+                    self.moves.append("l")
                 elif event.key == pg.K_RIGHT or event.key == pg.K_d:
-                    self.moves.append('r')
+                    self.moves.append("r")
                 elif event.key == pg.K_UP or event.key == pg.K_w:
-                    self.moves.append('u')
+                    self.moves.append("u")
                 elif event.key == pg.K_DOWN or event.key == pg.K_s:
-                    self.moves.append('d')
+                    self.moves.append("d")
                 elif event.key == pg.K_SPACE:
                     self.projectiles.append(
-                        Projectile(self.snake.head.point_after_move(self.snake.direction), self.snake.direction))
+                        Projectile(
+                            self.snake.head.point_after_move(self.snake.direction),
+                            self.snake.direction,
+                        )
+                    )
                     self.shoot_sound.play()
                     self.projectile_count += 1
                 if len(self.moves) > 1 and self.moves[-1] == self.moves[-2]:
                     self.moves.pop()
 
-
     def update(self):
         self.current_time = time.time()
         if not self.running:
             from src.scenes.menu_scene import MenuScene
+
             return MenuScene(self.screen)
         if self.endless:
             self.endless_update()
@@ -91,32 +101,52 @@ class GameScene(Scene):
             projectile.move()
         if is_snake_collision(self.snake.body, self.board.map):
             from src.scenes.end_scene import EndScene
-            return EndScene(self.screen, self.level, False, self.projectile_count, int( self.current_time- self.start_time), self.endless)
+
+            return EndScene(
+                self.screen,
+                self.level,
+                False,
+                self.projectile_count,
+                int(self.current_time - self.start_time),
+                self.endless,
+            )
         if self.board.alive_cells_this_gen == 0 and not self.endless:
             from src.scenes.end_scene import EndScene
-            return EndScene(self.screen, self.level, True, self.projectile_count, int(self.current_time- self.start_time))
+
+            return EndScene(
+                self.screen,
+                self.level,
+                True,
+                self.projectile_count,
+                int(self.current_time - self.start_time),
+            )
         self.tick += 1
         return self
-
 
     def draw(self):
         self.screen.blit(self.background, (0, 0))
         self.snake.draw(self.screen, self.SQUARE_WIDTH)
         self.board.draw(self.screen, self.SQUARE_WIDTH)
         for projectile in self.projectiles:
-           projectile.draw(self.screen, self.SQUARE_WIDTH)
+            projectile.draw(self.screen, self.SQUARE_WIDTH)
 
         self.draw_text_overlay(self.screen)
         self.draw_next_spawning_cells()
+
     def draw_text_overlay(self, screen):
         if not self.endless:
-            text_surf = BASE_FONT.render(f"Score: {self.projectile_count}", True, HUD_TEXT_COLOR)
+            text_surf = BASE_FONT.render(
+                f"Score: {self.projectile_count}", True, HUD_TEXT_COLOR
+            )
             text_rect = text_surf.get_rect(topright=(self.screen_width - 10, 10))
             screen.blit(text_surf, text_rect)
         else:
-            text_surf = BASE_FONT.render(f"{int(self.current_time - self.start_time)}", True, HUD_TEXT_COLOR, 50)
+            text_surf = BASE_FONT.render(
+                f"{int(self.current_time - self.start_time)}", True, HUD_TEXT_COLOR, 50
+            )
             text_rect = text_surf.get_rect(topright=(self.screen_width - 10, 10))
             screen.blit(text_surf, text_rect)
+
     def draw_next_spawning_cells(self):
         if self.tick % 10:
             for cell in self.next_form_to_spawn:
@@ -128,21 +158,35 @@ class GameScene(Scene):
                     width=4,
                 )
 
-
     def get_grid_background(self):
         bg = pg.Surface((self.screen_width, self.screen_height))
         bg.fill(BACKGROUND_COLOR)
         for i in range(WIDTH):
-            pg.draw.line(bg, GRID_COLOR, (self.SQUARE_WIDTH * i, 0), (self.SQUARE_WIDTH * i, self.screen_height) )
+            pg.draw.line(
+                bg,
+                GRID_COLOR,
+                (self.SQUARE_WIDTH * i, 0),
+                (self.SQUARE_WIDTH * i, self.screen_height),
+            )
         for i in range(HEIGHT):
-            pg.draw.line(bg, GRID_COLOR, (0, i * self.SQUARE_WIDTH), (self.screen_width, i * self.SQUARE_WIDTH) )
+            pg.draw.line(
+                bg,
+                GRID_COLOR,
+                (0, i * self.SQUARE_WIDTH),
+                (self.screen_width, i * self.SQUARE_WIDTH),
+            )
         return bg
 
     def spawn(self):
-        self.next_form_to_spawn = shift(random.choice(forms), random.randint(0, 50), random.randint(0, 50))
+        self.next_form_to_spawn = shift(
+            random.choice(forms), random.randint(0, 50), random.randint(0, 50)
+        )
 
     def endless_update(self):
-        if random.randint(1, 70- self.difficulty) == 70 - self.difficulty and not self.next_form_to_spawn:
+        if (
+            random.randint(1, 70 - self.difficulty) == 70 - self.difficulty
+            and not self.next_form_to_spawn
+        ):
             self.spawn()
             self.spawn_sound.play()
             self.spawntime = self.current_time + 2

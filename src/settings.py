@@ -25,12 +25,11 @@ CELL_COLORS_BY_AGE = {
     4: "#0E7490",  # Alt: tiefes Blaugrün
     5: "#155E75",
     "default": "#164E63",
-    "coming_soon": "#FFFFFF"
+    "coming_soon": "#FFFFFF",
 }
 pygame.font.init()
 BASE_FONT = pygame.font.SysFont(None, 50)
 HUD_TEXT_COLOR = "#BAE6FD"
-
 
 
 END_SCENE_INSTRUCTION = "PRESS SPACE TO RESTART OR BACKSPACE TO RETURN TO MENU"

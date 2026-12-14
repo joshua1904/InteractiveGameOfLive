@@ -1,6 +1,6 @@
 from src.utils import Point
 
-WIDTH = 5 * 16   # 80
+WIDTH = 5 * 16  # 80
 HEIGHT = 5 * 10  # 50
 
 
@@ -10,9 +10,15 @@ def shift(points, dx, dy):
 
 def make_pulsar(cx, cy):
     quadrant = [
-        Point(-6, -4), Point(-5, -4), Point(-4, -4),
-        Point(-1, -6), Point(-1, -5), Point(-1, -4),
-        Point(-6, -1), Point(-5, -1), Point(-4, -1),
+        Point(-6, -4),
+        Point(-5, -4),
+        Point(-4, -4),
+        Point(-1, -6),
+        Point(-1, -5),
+        Point(-1, -4),
+        Point(-6, -1),
+        Point(-5, -1),
+        Point(-4, -1),
     ]
     raw = (
         quadrant
@@ -31,7 +37,9 @@ def make_glider_down_right(x, y):
     return [
         Point(x + 1, y),
         Point(x + 2, y + 1),
-        Point(x, y + 2), Point(x + 1, y + 2), Point(x + 2, y + 2),
+        Point(x, y + 2),
+        Point(x + 1, y + 2),
+        Point(x + 2, y + 2),
     ]
 
 
@@ -39,7 +47,9 @@ def make_glider_down_left(x, y):
     return [
         Point(x + 1, y),
         Point(x, y + 1),
-        Point(x, y + 2), Point(x + 1, y + 2), Point(x + 2, y + 2),
+        Point(x, y + 2),
+        Point(x + 1, y + 2),
+        Point(x + 2, y + 2),
     ]
 
 
@@ -49,8 +59,10 @@ pulsar_right = make_pulsar(60, 25)
 
 # 2. R-Pentomino-Keim (chaotisches Wachstum)
 r_pentomino = [
-    Point(40, 12), Point(41, 12),
-    Point(39, 13), Point(40, 13),
+    Point(40, 12),
+    Point(41, 12),
+    Point(39, 13),
+    Point(40, 13),
     Point(40, 14),
 ]
 
@@ -67,15 +79,25 @@ gliders = (
 # 4. Blinker- und Beacon-Felder für extra Bewegung
 oscillators = [
     # Blinker-Reihe oben-mitte
-    Point(36, 6), Point(37, 6), Point(38, 6),
-    Point(42, 6), Point(43, 6), Point(44, 6),
-
+    Point(36, 6),
+    Point(37, 6),
+    Point(38, 6),
+    Point(42, 6),
+    Point(43, 6),
+    Point(44, 6),
     # Beacons unten
-    Point(18, 40), Point(19, 40), Point(18, 41),
-    Point(21, 42), Point(20, 43), Point(21, 43),
-
-    Point(58, 40), Point(59, 40), Point(58, 41),
-    Point(61, 42), Point(60, 43), Point(61, 43),
+    Point(18, 40),
+    Point(19, 40),
+    Point(18, 41),
+    Point(21, 42),
+    Point(20, 43),
+    Point(21, 43),
+    Point(58, 40),
+    Point(59, 40),
+    Point(58, 41),
+    Point(61, 42),
+    Point(60, 43),
+    Point(61, 43),
 ]
 
 # 5. Dichte Cluster im unteren Zentrum für Überbevölkerungs- und Kettenreaktionen
@@ -92,7 +114,14 @@ level_benchmark = [
     Point(p.x, p.y)
     for p in {
         (pt.x, pt.y): pt
-        for pt in (pulsar_left + pulsar_right + r_pentomino + gliders + oscillators + dense_clusters)
+        for pt in (
+            pulsar_left
+            + pulsar_right
+            + r_pentomino
+            + gliders
+            + oscillators
+            + dense_clusters
+        )
         if 0 <= pt.x < WIDTH and 0 <= pt.y < HEIGHT
     }.values()
 ]

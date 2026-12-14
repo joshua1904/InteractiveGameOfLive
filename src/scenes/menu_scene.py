@@ -28,7 +28,7 @@ class MenuScene(Scene):
     def handle_events(self, events):
         for event in events:
             if event.type == pg.KEYDOWN:
-                if event.key == pg.K_LEFT :
+                if event.key == pg.K_LEFT:
                     if self.selected_level != 0:
                         self.selected_level -= 1
                     else:
@@ -50,12 +50,20 @@ class MenuScene(Scene):
                     self.command_mode = True
                     self.command = ""
                 if self.command_mode:
-                    self.command += event.unicode if event.unicode in COMMAND_ALPHABET else ""
+                    self.command += (
+                        event.unicode if event.unicode in COMMAND_ALPHABET else ""
+                    )
+
     def update(self):
         if self.command in (":q", ":wq"):
             return None
         from src.scenes.game_scene import GameScene
-        return GameScene(self.screen, self.selected_level, self.endless) if self.start_game else self
+
+        return (
+            GameScene(self.screen, self.selected_level, self.endless)
+            if self.start_game
+            else self
+        )
 
     def draw(self):
         self.screen.fill(BACKGROUND_COLOR)
@@ -83,7 +91,11 @@ class MenuScene(Scene):
         self.screen.blit(text_surf, text_rect)
 
         # Text unten im Quadrat
-        bottom_surf = BASE_FONT.render(f"HIGHSCORE: {get_from_highscore(self.highscore_data, self.selected_level, self.endless)}", True, "#BAE6FD")
+        bottom_surf = BASE_FONT.render(
+            f"HIGHSCORE: {get_from_highscore(self.highscore_data, self.selected_level, self.endless)}",
+            True,
+            "#BAE6FD",
+        )
         bottom_rect = bottom_surf.get_rect(
             midbottom=(self.level_rect.centerx, self.level_rect.bottom - bottom_padding)
         )

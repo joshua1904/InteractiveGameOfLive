@@ -9,7 +9,9 @@ from src.utils import write_score_if_highscore, write_time_score_if_highscore
 
 class EndScene(Scene):
 
-    def __init__(self, screen, level: int, won:int , score: int, time: int, endless: bool = False):
+    def __init__(
+        self, screen, level: int, won: int, score: int, time: int, endless: bool = False
+    ):
         super().__init__(screen)
         self.screen = screen
         self.level = level
@@ -25,14 +27,20 @@ class EndScene(Scene):
             write_time_score_if_highscore(time, level, endless)
             self.sound = pg.mixer.Sound("src/files/sounds/game_over.mp3")
             bg_raw = pg.image.load("src/files/pictures/game_over.png").convert()
-            self.background = pg.transform.smoothscale(bg_raw, (self.screen_width, self.screen_height))
+            self.background = pg.transform.smoothscale(
+                bg_raw, (self.screen_width, self.screen_height)
+            )
         else:
             write_score_if_highscore(score, level)
             self.sound = pg.mixer.Sound("src/files/sounds/game_won.mp3")
             bg_raw = pg.image.load("src/files/pictures/win.png").convert()
-            self.background = pg.transform.smoothscale(bg_raw, (self.screen_width, self.screen_height))
+            self.background = pg.transform.smoothscale(
+                bg_raw, (self.screen_width, self.screen_height)
+            )
         self.sound.play()
-        self.end_text_rect = self.end_text.get_rect(centerx=self.screen_width // 2, top=self.screen_height - 50)
+        self.end_text_rect = self.end_text.get_rect(
+            centerx=self.screen_width // 2, top=self.screen_height - 50
+        )
 
     def handle_events(self, events):
         for event in events:
@@ -41,14 +49,14 @@ class EndScene(Scene):
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
                 self.start_game = True
 
-
     def update(self):
-        if self.tick <  FRAMERATE:
+        if self.tick < FRAMERATE:
             self.tick += 1
         else:
             self.tick = 0
         if self.start_game:
             from src.scenes.game_scene import GameScene
+
             self.sound.stop()
             return GameScene(self.screen, self.level, self.endless)
         elif self.go_to_menu:
@@ -56,9 +64,8 @@ class EndScene(Scene):
             return MenuScene(self.screen)
         return self
 
-
     def draw(self):
         self.screen.fill((25, 25, 45))
-        self.screen.blit(self.background, (0,0))
+        self.screen.blit(self.background, (0, 0))
         if self.tick > FRAMERATE / 2:
             self.screen.blit(self.end_text, self.end_text_rect)
