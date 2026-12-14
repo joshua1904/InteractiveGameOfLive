@@ -1,9 +1,11 @@
 from collections import defaultdict
 
-from settings import WIDTH, HEIGHT
-from src.projectile import Projectile
-from src.utils import Point
-class Board:
+from objects.object import Object
+from settings import WIDTH, HEIGHT, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR
+from objects.projectile import Projectile
+from src.utils import Point, cell_rect
+import pygame as pg
+class Board(Object):
     def __init__(self, height: int, width: int, start_blocks: list[Point] ):
         self.height = height
         self.width = width
@@ -66,6 +68,14 @@ class Board:
     def was_shrunk_gen(self):
        #return self.alive_cells_last_gen > self.alive_cells_this_gen + self.alive_cells_this_gen * 0.3
        return False # until i have a good sound
-
+    def draw(self, screen, square_width: int):
+        for cell, age in self.map.items():
+            if age >= 1:
+                color = CELL_COLORS_BY_AGE[age] if age <= MAX_AGE_FOR_COLOR else CELL_COLORS_BY_AGE["default"]
+                pg.draw.rect(
+                    screen,
+                    color,
+                    cell_rect(cell.x, cell.y, square_width, square_width),
+                )
 b = Board(10, 10, [Point(2, 2), Point(3, 2), Point(4, 2)])
 b.new_gen()

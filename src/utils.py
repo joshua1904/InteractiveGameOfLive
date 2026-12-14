@@ -1,7 +1,7 @@
 import json
 from dataclasses import dataclass
 from pathlib import Path
-
+import pygame as pg
 from src.settings import WIDTH, HEIGHT
 
 
@@ -105,3 +105,10 @@ def write_time_score_if_highscore(time:int, level: int, endless: bool):
         write_highscore(highscore_data)
         return True
     return False
+
+def cell_rect(gx: int, gy: int, cell_w: float, cell_h: float, overlap: int = 0) -> pg.Rect:
+        left = int(round(gx * cell_w))
+        top = int(round(gy * cell_h))
+        right = int(round((gx + 1) * cell_w)) + overlap
+        bottom = int(round((gy + 1) * cell_h)) + overlap
+        return pg.Rect(left, top, max(1, right - left), max(1, bottom - top))

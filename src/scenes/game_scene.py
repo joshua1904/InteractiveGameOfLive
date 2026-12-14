@@ -6,16 +6,16 @@ import pygame as pg
 from levels.forms import forms
 from levels.levels import shift
 from settings import GRID_COLOR
-from src.projectile import Projectile
+from objects.projectile import Projectile
 
-from src.settings import BACKGROUND_COLOR, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR, SNAKE_COLOR, PROJECTILE_COLOR, BASE_FONT, \
+from src.settings import BACKGROUND_COLOR, CELL_COLORS_BY_AGE, MAX_AGE_FOR_COLOR, PROJECTILE_COLOR, BASE_FONT, \
     HUD_TEXT_COLOR
-from src.Board import Board
+from objects.Board import Board
 from src.levels.levels import levels
 from src.scenes.scene import Scene
-from src.settings import WIDTH, HEIGHT, COLORS
-from src.snake import Snake
-from src.utils import is_snake_collision
+from src.settings import WIDTH, HEIGHT
+from objects.snake import Snake
+from src.utils import is_snake_collision, cell_rect
 
 
 class GameScene(Scene):
@@ -101,35 +101,11 @@ class GameScene(Scene):
 
     def draw(self):
         self.screen.blit(self.background, (0, 0))
-        # draw snake
-        for i in self.snake.body:
-            pg.draw.circle(
-                self.screen,
-                SNAKE_COLOR,
-                (i.x * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 2, i.y * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 2),
-                self.SQUARE_WIDTH / 2 + self.SQUARE_WIDTH * 5/100,
-            )
+        self.snake.draw(self.screen, self.SQUARE_WIDTH)
+        self.board.draw(self.screen, self.SQUARE_WIDTH)
+        for projectile in self.projectiles:
+           projectile.draw(self.screen, self.SQUARE_WIDTH)
 
-        # draw projectiles
-        for i in self.projectiles:
-            if not i.alive:
-                continue
-            pg.draw.circle(
-                self.screen,
-                PROJECTILE_COLOR,
-                (i.location.x * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 3, i.location.y * self.SQUARE_WIDTH + self.SQUARE_WIDTH / 2),
-                self.SQUARE_WIDTH / 3,
-            )
-
-        # draw cells
-        for cell, age in self.board.map.items():
-            if age >= 1:
-                color = CELL_COLORS_BY_AGE[age] if age <= MAX_AGE_FOR_COLOR else CELL_COLORS_BY_AGE["default"]
-                pg.draw.rect(
-                    self.screen,
-                    color,
-                    self.cell_rect(cell.x, cell.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
-                )
         self.draw_text_overlay(self.screen)
         self.draw_next_spawning_cells()
     def draw_text_overlay(self, screen):
@@ -148,15 +124,10 @@ class GameScene(Scene):
                 pg.draw.rect(
                     self.screen,
                     color,
-                    self.cell_rect(cell.x, cell.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
+                    cell_rect(cell.x, cell.y, self.SQUARE_WIDTH, self.SQUARE_WIDTH),
                     width=4,
                 )
-    def cell_rect(self, gx: int, gy: int, cell_w: float, cell_h: float, overlap: int = 0) -> pg.Rect:
-        left = int(round(gx * cell_w))
-        top = int(round(gy * cell_h))
-        right = int(round((gx + 1) * cell_w)) + overlap
-        bottom = int(round((gy + 1) * cell_h)) + overlap
-        return pg.Rect(left, top, max(1, right - left), max(1, bottom - top))
+
 
     def get_grid_background(self):
         bg = pg.Surface((self.screen_width, self.screen_height))
